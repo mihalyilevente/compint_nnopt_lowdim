@@ -1,0 +1,79 @@
+{
+  "run": "20261120-103647_mnist_mlp_subspace_d1000_mpa_s2",
+  "dim": 1000,
+  "seed": 2,
+  "seeds": {
+    "split": 0,
+    "init": 2,
+    "proj": 10002,
+    "opt": 20002
+  },
+  "args": {
+    "dataset": "mnist",
+    "model": "mlp",
+    "hidden": [
+      200,
+      200
+    ],
+    "mode": "subspace",
+    "dims": [
+      1000
+    ],
+    "optimizer": "mpa",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_seed": 0,
+    "val_frac": 0.1,
+    "eval_test": true,
+    "device": "cuda",
+    "data_root": "D:\\Uni\\3.semester\\ComputationalInt\\nnWeights\\compint_nnopt_lowdim\\data",
+    "out": "out_final",
+    "eval_batch": 2048,
+    "skip_completed": true,
+    "epochs": 20,
+    "lr": 0.001,
+    "batch_size": 128,
+    "patience": 5,
+    "population": 256,
+    "max_iter": 500,
+    "pop_patience": 100000,
+    "init_scale": 1.0,
+    "init_norm": 8.66,
+    "fitness": "neg_ce",
+    "fitness_samples": 10000,
+    "fitness_batch": 2000,
+    "chunk_size": 64,
+    "pso_w": 0.7,
+    "pso_cp": 1.5,
+    "pso_cg": 1.5,
+    "ga_selection": "tournament",
+    "ga_tournament": 5,
+    "ga_keep_frac": 0.5,
+    "ga_sigma": 0.1,
+    "mpa_fads": 0.2,
+    "mpa_p": 0.5,
+    "ga_sigma_norm": null
+  },
+  "data": {
+    "train_csv": "D:\\Uni\\3.semester\\ComputationalInt\\nnWeights\\compint_nnopt_lowdim\\data\\mnist\\mnist_train.csv",
+    "train_csv_sha256": "3fd3d4ff1654b7411ba0315be7cb29e9424a862b65b0a03a8df5d36cff7adf55",
+    "test_csv_sha256": "51845a860d564391c7462425969e572f2ffad81b5ffadeeefe594b0b2c636a30",
+    "n_train": 54001,
+    "n_val": 5999,
+    "n_test": 10000,
+    "val_indices_sha256": "1c8f86686ef6292152956721f8ac652fa47b3d12a640c6ad542c53ea802baeae"
+  },
+  "environment": {
+    "git_commit": "49112f5114e7c5420ae5ecf9e0e3640f9152b35c",
+    "git_dirty": false,
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.6",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  }
+}

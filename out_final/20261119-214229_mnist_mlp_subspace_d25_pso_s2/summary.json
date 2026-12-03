@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "started": "2026-11-19T21:42:29",
+  "num_weights": 199210,
+  "num_trainable": 25,
+  "projection_mb": 18.998146057128906,
+  "iterations": 1001,
+  "candidate_evals": 256256,
+  "examples_processed": 2562560000,
+  "best_fitness": -1.865930438041687,
+  "fitness_samples": 10000,
+  "init_scale_effective": 2.9999119987092957,
+  "ga_sigma_effective": null,
+  "fitness_subset_loss": 1.8659307718276978,
+  "fitness_subset_acc": 0.3567,
+  "val_loss": 1.8846328076491219,
+  "val_acc": 0.35489248208034674,
+  "test_loss": 1.8557774480819702,
+  "test_acc": 0.3591,
+  "finished": "2026-11-19T21:57:03",
+  "elapsed_s": 873.7249193000025,
+  "peak_gpu_mem_mb": 411.64794921875
+}

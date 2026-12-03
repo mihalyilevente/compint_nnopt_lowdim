@@ -3,5 +3,7 @@ out/**
 data/**
 .venv/
 .ipynb_checkpoints/
-figures/
+figures/*
+!figures/final/
 out_*/
+!out_final/
