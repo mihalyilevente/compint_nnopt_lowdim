@@ -281,8 +281,9 @@ def run_population(model, args, dim, data, device, log, seeds, t0):
 
 
 # ---------------------------------------------------------------- one run
-# Arguments that only choose which runs to start, not what a run computes.
-RUN_SELECTION_ARGS = {"dims", "seeds", "out", "skip_completed"}
+# Arguments that choose which runs to start or where/how fast they run on this machine,
+# not what a run computes; --skip-completed ignores them when matching finished runs.
+RUN_SELECTION_ARGS = {"dims", "seeds", "out", "skip_completed", "data_root", "device", "chunk_size", "eval_batch"}
 
 
 def args_record(args):

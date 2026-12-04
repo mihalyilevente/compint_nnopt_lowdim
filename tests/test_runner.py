@@ -100,6 +100,9 @@ class RunnerEndToEnd(unittest.TestCase):
         self.assertEqual(len(runs), 2)  # d=4 skipped, only d=8 added
         runs, _ = self.run_cli("--optimizer", "adam", "--dims", "4", "--epochs", "2", "--skip-completed")
         self.assertEqual(len(runs), 3)  # different settings are not skipped
+        runs, _ = self.run_cli("--optimizer", "adam", "--dims", "4", "--epochs", "2", "--skip-completed",
+                               "--eval-batch", "64", "--chunk-size", "1")
+        self.assertEqual(len(runs), 3)  # machine-specific options do not prevent skipping
 
     def test_same_seed_is_reproducible(self):
         _, a = self.run_cli("--optimizer", "adam", "--dims", "4", "--epochs", "2", "--seeds", "3", "3")
