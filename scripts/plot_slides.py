@@ -4,12 +4,18 @@ Writes figures/final/slide_accuracy_vs_d.png (test accuracy vs d, mean +/- std o
 seeds, full-network baseline and its 90% line) and figures/final/slide_convergence_d1000.png
 (best training loss vs fitness evaluations at d = 1000, mean with min-max band).
 
-Usage (repository root): python scripts/plot_slides.py
+Usage (repository root): python scripts/plot_slides.py [--dataset mnist|fashionmnist]
+(fashionmnist reads out_final_fashionmnist/ and writes to figures/final_fashionmnist/)
 """
 import os
 from pathlib import Path
 
 os.chdir(Path(__file__).resolve().parents[1])  # paths below are relative to the repository root
+import argparse
+_ap = argparse.ArgumentParser(); _ap.add_argument("--dataset", choices=["mnist", "fashionmnist"], default="mnist")
+DATASET = _ap.parse_args().dataset
+OUT = "out_final" if DATASET == "mnist" else f"out_final_{DATASET}"
+FIG = "figures/final" if DATASET == "mnist" else f"figures/final_{DATASET}"
 import json, glob, csv, statistics as st
 from collections import defaultdict
 import matplotlib; matplotlib.use("Agg")
@@ -20,7 +26,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15, "axes.spines
 COL = {"adam": "#14213D", "ga": "#D9622B", "pso": "#2F6FB3", "gwo": "#2E9E6B", "mpa": "#8A5CC2"}
 NAME = {"adam": "Adam (gradient)", "ga": "GA", "pso": "PSO", "gwo": "GWO", "mpa": "MPA"}
 acc = defaultdict(list); runs = defaultdict(list); full = []
-for d in glob.glob("out_final/*/"):
+for d in glob.glob(f"{OUT}/*/"):
     s = json.load(open(d + "summary.json")); c = json.load(open(d + "config.json")); o = c["args"]["optimizer"]
     if c["dim"] is None: full.append(s["test_acc"]); continue
     acc[(o, c["dim"])].append(s["test_acc"]); runs[(o, c["dim"])].append(d)
@@ -37,7 +43,7 @@ for o in ["adam", "ga", "pso", "gwo", "mpa"]:
 ax.set_xscale("log"); ax.set_xticks(dims); ax.set_xticklabels([str(d) for d in dims]); ax.minorticks_off()
 ax.set_xlim(20, 1600); ax.set_ylim(0.2, 1.0); ax.set_yticks(np.arange(0.2, 1.01, 0.2)); ax.set_yticklabels([f"{int(v*100)}%" for v in np.arange(0.2, 1.01, 0.2)])
 ax.set_xlabel("subspace dimension d (log scale)"); ax.set_ylabel("test accuracy"); ax.grid(axis="y", color="#E3E1DA")
-fig.tight_layout(); fig.savefig("figures/final/slide_accuracy_vs_d.png", facecolor=fig.get_facecolor()); plt.close(fig)
+fig.tight_layout(); fig.savefig(f"{FIG}/slide_accuracy_vs_d.png", facecolor=fig.get_facecolor()); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(12, 6.4), dpi=150)
 fig.patch.set_facecolor("#FBFBF8"); ax.set_facecolor("#FBFBF8")
@@ -51,5 +57,5 @@ for o in ["ga", "pso", "gwo", "mpa"]:
     ax.text(x[-1] + 3, Y.mean(0)[-1], NAME[o], color=COL[o], va="center", fontsize=14, fontweight="bold")
 ax.set_xlabel("fitness evaluations (thousands)"); ax.set_ylabel("best training loss (cross-entropy)")
 ax.set_xlim(0, 285); ax.grid(axis="y", color="#E3E1DA")
-fig.tight_layout(); fig.savefig("figures/final/slide_convergence_d1000.png", facecolor=fig.get_facecolor()); plt.close(fig)
+fig.tight_layout(); fig.savefig(f"{FIG}/slide_convergence_d1000.png", facecolor=fig.get_facecolor()); plt.close(fig)
 print("ok", round(base, 4))
