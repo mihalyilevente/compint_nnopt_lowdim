@@ -7,3 +7,5 @@ figures/*
 !figures/final/
 out_*/
 !out_final/
+!out_final_fashionmnist/
+!figures/final_fashionmnist/

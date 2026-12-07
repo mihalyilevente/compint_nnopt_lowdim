@@ -1,0 +1,79 @@
+{
+  "run": "20261207-152902_fashionmnist_mlp_subspace_d100_mpa_s2",
+  "dim": 100,
+  "seed": 2,
+  "seeds": {
+    "split": 0,
+    "init": 2,
+    "proj": 10002,
+    "opt": 20002
+  },
+  "args": {
+    "dataset": "fashionmnist",
+    "model": "mlp",
+    "hidden": [
+      200,
+      200
+    ],
+    "mode": "subspace",
+    "dims": [
+      100
+    ],
+    "optimizer": "mpa",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_seed": 0,
+    "val_frac": 0.1,
+    "eval_test": true,
+    "device": "cuda",
+    "data_root": "/workspace/compint_nnopt_lowdim/data",
+    "out": "out_final_fashionmnist",
+    "eval_batch": 2048,
+    "skip_completed": true,
+    "epochs": 20,
+    "lr": 0.001,
+    "batch_size": 128,
+    "patience": 5,
+    "population": 256,
+    "max_iter": 500,
+    "pop_patience": 100000,
+    "init_scale": 1.0,
+    "init_norm": 8.66,
+    "fitness": "neg_ce",
+    "fitness_samples": 10000,
+    "fitness_batch": 2000,
+    "chunk_size": 64,
+    "pso_w": 0.7,
+    "pso_cp": 1.5,
+    "pso_cg": 1.5,
+    "ga_selection": "tournament",
+    "ga_tournament": 5,
+    "ga_keep_frac": 0.5,
+    "ga_sigma": 0.1,
+    "mpa_fads": 0.2,
+    "mpa_p": 0.5,
+    "ga_sigma_norm": null
+  },
+  "data": {
+    "train_csv": "/workspace/compint_nnopt_lowdim/data/fashionmnist/fashion-mnist_train.csv",
+    "train_csv_sha256": "09a2564322606174ba1d474f0aa556820507268d097ac2f0884bb149b929ab38",
+    "test_csv_sha256": "9e7be075381ab1733b407d54c07d2dcefbecbdb26e95b6127c63114db8d692da",
+    "n_train": 54000,
+    "n_val": 6000,
+    "n_test": 10000,
+    "val_indices_sha256": "ec094d7776908aa89e3ee9b6b3f0ec75cd67d4a2c66ca12ecef70d5072ef5839"
+  },
+  "environment": {
+    "git_commit": "310e70af0929cf0b7bb6e4d2612f2a5125f8395a",
+    "git_dirty": false,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "torch": "2.8.0+cu129",
+    "numpy": "2.5.4",
+    "cuda": "12.9",
+    "gpu": "NVIDIA L40S"
+  }
+}
