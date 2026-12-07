@@ -4,20 +4,23 @@
 # runs once, on GPU 0). All processes write to the same results folder; each run has
 # its own subfolder. Logs: logs/gpu<N>.log. Summary and figures are made at the end.
 #
-# Usage: scripts/run_parallel.sh [--dataset mnist|fashionmnist] [--dims "25,100,250,500,1000"] [--gpus N]
+# Usage: scripts/run_parallel.sh [--dataset mnist|fashionmnist] [--dims "25,100,250,500,1000"] [--gpus N] [--skip-full]
+# Several pods: give each pod its own --dims share and --skip-full on all but one pod.
 # Start it inside tmux (or with nohup) so it survives a closed SSH session.
 set -u
 
 DATASET=mnist
 DIMS="25,100,250,500,1000"
 GPUS=""
+SKIP_FULL=0
 PY="${PYTHON:-python3}"
 while [ $# -gt 0 ]; do
     case "$1" in
         --dataset) DATASET="$2"; shift 2 ;;
         --dims) DIMS="$2"; shift 2 ;;
         --gpus) GPUS="$2"; shift 2 ;;
-        -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
+        --skip-full) SKIP_FULL=1; shift ;;
+        -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
 done
@@ -37,7 +40,7 @@ pids=()
 for (( g = 0; g < GPUS; g++ )); do
     [ -n "${SHARE[$g]:-}" ] || continue
     extra=(--no-report)
-    [ "$g" -eq 0 ] || extra+=(--skip-full)
+    [ "$g" -eq 0 ] && [ "$SKIP_FULL" -eq 0 ] || extra+=(--skip-full)
     echo "GPU $g: dimensions ${SHARE[$g]} -> logs/gpu$g.log"
     CUDA_VISIBLE_DEVICES=$g scripts/final_runs.sh --dataset "$DATASET" --dims "${SHARE[$g]}" "${extra[@]}" \
         > "logs/gpu$g.log" 2>&1 &
