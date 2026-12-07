@@ -55,6 +55,17 @@ for o in ["ga", "pso", "gwo", "mpa"]:
     n = min(len(c) for c in curves); x = curves[0][:n, 0] / 1000; Y = np.stack([c[:n, 1] for c in curves])
     ax.plot(x, Y.mean(0), color=COL[o], lw=2.6, label=NAME[o]); ax.fill_between(x, Y.min(0), Y.max(0), color=COL[o], alpha=0.15, lw=0)
     ax.text(x[-1] + 3, Y.mean(0)[-1], NAME[o], color=COL[o], va="center", fontsize=14, fontweight="bold")
+# Adam reference: training loss at the epoch Adam kept (best validation loss), mean over seeds.
+adam_loss = []
+for d in runs[("adam", 1000)]:
+    epochs = [r for r in csv.DictReader(open(d + "metrics.csv")) if r["kind"] == "epoch"]
+    best = min(epochs, key=lambda r: float(r["val_loss"]))
+    adam_loss.append(float(best["train_loss"]))
+ax.axhline(st.mean(adam_loss), color=COL["adam"], ls="--", lw=2.2)
+ax.text(4, st.mean(adam_loss) - 0.03, f"Adam (gradient-based): final training loss {st.mean(adam_loss):.2f}; uses gradients, not fitness evaluations",
+        color=COL["adam"], va="top", fontsize=12)
+ax.set_ylim(bottom=min(ax.get_ylim()[0], st.mean(adam_loss) - 0.15))
+print("adam train loss", [round(v, 3) for v in adam_loss])
 ax.set_xlabel("fitness evaluations (thousands)"); ax.set_ylabel("best training loss (cross-entropy)")
 ax.set_xlim(0, 285); ax.grid(axis="y", color="#E3E1DA")
 fig.tight_layout(); fig.savefig(f"{FIG}/slide_convergence_d1000.png", facecolor=fig.get_facecolor()); plt.close(fig)
