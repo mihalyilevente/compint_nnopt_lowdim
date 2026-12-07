@@ -85,6 +85,20 @@ fixed `--fitness-samples` training subset and negative cross-entropy fitness by 
 range and needs tuning: projection columns now have unit norm. Run `python run.py -h`
 for every option and `python -m unittest discover -s tests -v` for the tests.
 
+### Linux / cloud GPUs (e.g. RunPod)
+
+`scripts/final_runs.sh` is the Linux version of `final_runs.ps1` (same protocol,
+`--dataset`, `--dims`, `--skip-full`). `scripts/run_parallel.sh` runs it on every GPU of
+the machine, one process per GPU with the dimensions dealt out in turn:
+
+```bash
+pip install -r requirements.txt              # on a PyTorch 2.x image
+python scripts/prepare_data.py --dataset fashionmnist
+python -m unittest discover -s tests
+tmux new -s runs                             # survives a closed SSH session
+scripts/run_parallel.sh --dataset fashionmnist
+```
+
 ## Development and execution
 
 ```powershell
