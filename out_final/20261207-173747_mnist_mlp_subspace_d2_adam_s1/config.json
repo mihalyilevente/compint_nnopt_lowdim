@@ -1,0 +1,85 @@
+{
+  "run": "20261207-173747_mnist_mlp_subspace_d2_adam_s1",
+  "dim": 2,
+  "seed": 1,
+  "seeds": {
+    "split": 0,
+    "init": 1,
+    "proj": 10001,
+    "opt": 20001
+  },
+  "args": {
+    "dataset": "mnist",
+    "model": "mlp",
+    "hidden": [
+      200,
+      200
+    ],
+    "mode": "subspace",
+    "dims": [
+      1,
+      2,
+      5,
+      10,
+      50,
+      200,
+      2000
+    ],
+    "optimizer": "adam",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_seed": 0,
+    "val_frac": 0.1,
+    "eval_test": true,
+    "device": "cuda",
+    "data_root": "/workspace/compint_nnopt_lowdim/data",
+    "out": "out_dint_mnist",
+    "eval_batch": 2048,
+    "skip_completed": false,
+    "epochs": 30,
+    "lr": 0.03,
+    "batch_size": 128,
+    "patience": 5,
+    "population": 256,
+    "max_iter": 100,
+    "pop_patience": 15,
+    "init_scale": 1.0,
+    "init_norm": null,
+    "fitness": "neg_ce",
+    "fitness_samples": 10000,
+    "fitness_batch": 2000,
+    "chunk_size": 64,
+    "pso_w": 0.7,
+    "pso_cp": 1.5,
+    "pso_cg": 1.5,
+    "ga_selection": "tournament",
+    "ga_tournament": 5,
+    "ga_keep_frac": 0.5,
+    "ga_sigma": 0.1,
+    "mpa_fads": 0.2,
+    "mpa_p": 0.5,
+    "ga_sigma_norm": null
+  },
+  "data": {
+    "train_csv": "/workspace/compint_nnopt_lowdim/data/mnist/mnist_train.csv",
+    "train_csv_sha256": "a15dad728e71092adbf48d4771f80dd4878819c8177c1e33d8e93b366eaebc82",
+    "test_csv_sha256": "a2352fb1a1baa1fcb2e57c5a14ecc04245294f60366ab633bcebfb01ce7c308f",
+    "n_train": 54001,
+    "n_val": 5999,
+    "n_test": 10000,
+    "val_indices_sha256": "1c8f86686ef6292152956721f8ac652fa47b3d12a640c6ad542c53ea802baeae"
+  },
+  "environment": {
+    "git_commit": "bad15220f20b711768ee4a84ab9539d917848618",
+    "git_dirty": false,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "torch": "2.8.0+cu129",
+    "numpy": "2.5.4",
+    "cuda": "12.9",
+    "gpu": "NVIDIA RTX PRO 4000 Blackwell"
+  }
+}

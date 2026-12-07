@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "started": "2026-12-07T17:56:18",
+  "num_weights": 199210,
+  "num_trainable": 10,
+  "projection_mb": 7.5992584228515625,
+  "epochs_run": 7,
+  "examples_processed": 378000,
+  "gradient_steps": 2954,
+  "best_val_loss_during_training": 2.1489944915771484,
+  "val_loss": 2.1489944915771484,
+  "val_acc": 0.19966666666666666,
+  "test_loss": 2.157108926773071,
+  "test_acc": 0.201,
+  "finished": "2026-12-07T17:56:33",
+  "elapsed_s": 15.58611714700237,
+  "peak_gpu_mem_mb": 37.12646484375
+}
